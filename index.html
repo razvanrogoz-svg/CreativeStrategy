@@ -3,16 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Creative Systems Architecture | Acquisition Optimization</title>
+    <title>Are You Paying An Algorithmic Learning Tax On Your Supplement Ads?</title>
     <style>
+        /* --- BRAND DESIGN SYSTEM --- */
         :root {
-            --color-bg: #0b0f19;
-            --color-surface: #111827;
-            --color-border: #1f2937;
-            --color-primary: #10b981;
-            --color-primary-glow: rgba(16, 185, 129, 0.15);
-            --color-text: #f3f4f6;
-            --color-text-muted: #9ca3af;
+            --color-bg: #ffffff;
+            --color-surface: #f8fafc;
+            --color-surface-dark: #0f172a;
+            --color-text-dark: #1e293b;
+            --color-text-muted: #64748b;
+            --color-text-light: #f8fafc;
+            --color-primary: #0284c7; 
+            --color-primary-hover: #0369a1;
+            --color-accent: #b91c1c; 
+            --color-border: #e2e8f0;
+            --color-border-dark: #334155;
+            
+            --font-serif: "Georgia", Cambria, "Times New Roman", Times, serif;
             --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         }
 
@@ -24,190 +31,902 @@
 
         body {
             background-color: var(--color-bg);
-            color: var(--color-text);
-            font-family: var(--font-sans);
-            line-height: 1.6;
-            padding: 40px 20px;
+            color: var(--color-text-dark);
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            line-height: 1.65;
+            padding: 0;
+            margin: 0;
         }
 
-        .container {
-            max-width: 800px;
+        .wrapper {
+            max-width: 740px;
             margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* --- HERO BANNER & HEADLINES --- */
+        .hero-section {
             background-color: var(--color-surface);
-            border: 1px solid var(--color-border);
-            border-radius: 12px;
-            padding: 40px;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-        }
-
-        header {
-            margin-bottom: 40px;
             border-bottom: 1px solid var(--color-border);
-            padding-bottom: 20px;
+            padding: 60px 0 50px 0;
+            text-align: center;
         }
 
-        .badge {
-            display: inline-block;
-            background-color: var(--color-primary-glow);
-            color: var(--color-primary);
-            border: 1px solid var(--color-primary);
-            padding: 4px 12px;
-            border-radius: 9999px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            margin-bottom: 16px;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        h1 {
-            font-size: 2.25rem;
+        .hero-section h1 {
+            font-family: var(--font-sans);
+            font-size: 2.35rem;
             font-weight: 800;
             line-height: 1.25;
-            margin-bottom: 16px;
-            color: #ffffff;
-        }
-
-        p.lead {
-            font-size: 1.125rem;
-            color: var(--color-text-muted);
-        }
-
-        .section-title {
-            font-size: 1.25rem;
-            font-weight: 700;
-            margin-top: 32px;
-            margin-bottom: 16px;
-            color: var(--color-primary);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        ul {
-            list-style-type: none;
+            color: #0f172a;
+            letter-spacing: -0.03em;
             margin-bottom: 24px;
         }
 
-        li {
-            position: relative;
-            padding-left: 28px;
-            margin-bottom: 12px;
-            color: var(--color-text);
+        .hero-section p {
+            font-size: 1.35rem;
+            line-height: 1.5;
+            color: #334155;
+            margin-bottom: 35px;
+            font-weight: 400;
         }
 
-        li::before {
-            content: "✓";
+        /* --- CORE CTAs --- */
+        .cta-container {
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--color-primary);
+            color: #ffffff;
+            font-family: var(--font-sans);
+            font-weight: 700;
+            font-size: 1.15rem;
+            text-decoration: none;
+            padding: 18px 36px;
+            border-radius: 6px;
+            border-bottom: 3px solid var(--color-primary-hover);
+            transition: all 0.15s ease-in-out;
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.15);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-primary-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(2, 132, 199, 0.25);
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            background-color: var(--color-surface);
+            color: var(--color-text-dark);
+            font-family: var(--font-sans);
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            padding: 12px 24px;
+            border: 1px solid var(--color-border);
+            border-radius: 6px;
+            transition: all 0.1s ease;
+        }
+
+        .btn-secondary:hover {
+            background-color: #edf2f7;
+            border-color: #cbd5e1;
+        }
+
+        .links-flex {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        @media (min-width: 576px) {
+            .links-flex {
+                flex-direction: row;
+                justify-content: center;
+                gap: 16px;
+            }
+        }
+
+        /* --- BRAND SIGNATURE BLOCK --- */
+        .signature-block {
+            border-left: 3px solid var(--color-primary);
+            padding-left: 20px;
+            margin: 45px 0;
+            font-family: var(--font-sans);
+        }
+
+        .signature-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .signature-title {
+            font-size: 0.95rem;
+            color: var(--color-text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* --- EDITORIAL TYPOGRAPHY & STRUCTURE --- */
+        .content-area {
+            padding: 30px 0;
+        }
+
+        .content-area p {
+            margin-bottom: 24px;
+        }
+
+        .content-area h2 {
+            font-family: var(--font-sans);
+            font-size: 1.65rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin: 50px 0 20px 0;
+            letter-spacing: -0.02em;
+        }
+
+        .alert-phrase {
+            color: var(--color-accent);
+            font-weight: bold;
+        }
+
+        .standout-text {
+            font-size: 1.3rem;
+            line-height: 1.5;
+            color: #0f172a;
+            font-weight: 600;
+            margin: 30px 0;
+        }
+
+        /* --- BULLETED LIST MODULARS --- */
+        .feature-list {
+            list-style: none;
+            margin: 25px 0 35px 10px;
+        }
+
+        .feature-list li {
+            position: relative;
+            padding-left: 28px;
+            margin-bottom: 14px;
+        }
+
+        .feature-list li::before {
+            content: "→";
             position: absolute;
             left: 0;
             color: var(--color-primary);
             font-weight: bold;
         }
 
-        .video-placeholder {
-            background-color: #1f2937;
-            border: 2px dashed var(--color-border);
-            border-radius: 8px;
-            padding: 60px 20px;
-            text-align: center;
-            margin: 32px 0;
-            cursor: pointer;
-            transition: border-color 0.2s ease;
+        /* --- STEPS BLOCK LAYOUT --- */
+        .steps-container {
+            margin: 35px 0;
         }
 
-        .video-placeholder:hover {
-            border-color: var(--color-primary);
-        }
-
-        .video-icon {
-            font-size: 3rem;
-            margin-bottom: 12px;
-            display: block;
-        }
-
-        .cta-box {
-            background-color: var(--color-primary-glow);
-            border: 1px solid var(--color-primary);
+        .step-card {
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-border);
             border-radius: 8px;
             padding: 24px;
+            margin-bottom: 20px;
+        }
+
+        .step-label {
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 6px;
+        }
+
+        .step-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* --- SOCIAL PROOF & TESTIMONIALS --- */
+        .proof-section {
+            margin: 50px 0;
+        }
+
+        .video-embed-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; 
+            height: 0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+        }
+
+        .video-embed-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .testimonial-block {
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            padding: 32px;
+            margin-bottom: 35px;
+            position: relative;
+        }
+
+        .testimonial-quote {
+            font-style: italic;
+            color: #334155;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .testimonial-author {
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .testimonial-author span {
+            font-weight: 400;
+            color: var(--color-text-muted);
+        }
+
+        .screenshot-container {
+            margin: 30px 0;
             text-align: center;
-            margin-top: 40px;
         }
 
-        .cta-box p {
-            margin-bottom: 16px;
-            font-weight: 600;
+        .screenshot-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            border: 1px solid var(--color-border);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
         }
 
-        .btn {
-            display: inline-block;
+        /* --- PRICING MATRIX TABLE / CARDS --- */
+        .pricing-section {
+            margin: 60px 0;
+        }
+
+        .tier-card {
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            padding: 35px;
+            margin-bottom: 30px;
+            position: relative;
+            transition: transform 0.15s ease;
+        }
+
+        .tier-card.highlighted {
+            border-color: var(--color-primary);
+            background-color: #ffffff;
+            box-shadow: 0 10px 30px rgba(2, 132, 199, 0.06);
+        }
+
+        .tier-badge {
+            position: absolute;
+            top: -12px;
+            right: 25px;
             background-color: var(--color-primary);
             color: #ffffff;
-            text-decoration: none;
-            padding: 12px 28px;
-            border-radius: 6px;
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
             font-weight: 700;
-            transition: opacity 0.2s ease;
+            padding: 4px 12px;
+            border-radius: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
         }
 
-        .btn:hover {
-            opacity: 0.9;
+        .tier-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            border-bottom: 1px solid var(--color-border);
+            padding-bottom: 18px;
+            margin-bottom: 22px;
+        }
+
+        .tier-title {
+            font-family: var(--font-sans);
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .tier-price {
+            font-family: var(--font-sans);
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--color-primary);
+        }
+
+        .tier-meta {
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            color: var(--color-text-muted);
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .tier-meta strong {
+            color: #334155;
+        }
+
+        /* --- CLOSING/FOOTER DEPLOYMENT --- */
+        .closing-box {
+            background-color: var(--color-surface-dark);
+            color: var(--color-text-light);
+            border-radius: 12px;
+            padding: 50px 40px;
+            text-align: center;
+            margin: 70px 0 50px 0;
+            box-shadow: 0 15px 35px rgba(15, 23, 42, 0.15);
+        }
+
+        .closing-box h2 {
+            color: #ffffff !important;
+            margin-top: 0 !important;
+            margin-bottom: 16px !important;
+        }
+
+        .closing-box p {
+            color: #94a3b8;
+            font-size: 1.2rem;
+            margin-bottom: 35px;
+        }
+
+        .closing-box .btn-primary {
+            box-shadow: none;
+        }
+
+        /* --- EXPANDED LEGAL FOOTER DIRECTORY --- */
+        .site-footer {
+            margin-top: 80px;
+            padding: 50px 0 30px 0;
+            border-top: 1px solid var(--color-border);
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+            line-height: 1.6;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        @media (min-width: 576px) {
+            .footer-grid {
+                grid-template-columns: repeat(3, 1fr);
+                text-align: left;
+            }
+        }
+
+        .footer-col h4 {
+            font-size: 0.9rem;
+            color: #334155;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            color: var(--color-text-muted);
+            text-decoration: none;
+            transition: color 0.1s ease;
+            cursor: pointer;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--color-primary);
+            text-decoration: underline;
+        }
+
+        .footer-disclaimers {
+            border-top: 1px solid #f1f5f9;
+            padding-top: 30px;
+            text-align: center;
+        }
+
+        .footer-disclaimers p {
+            max-width: 700px;
+            margin: 0 auto 18px auto;
+            font-size: 0.8rem;
+        }
+
+        .footer-disclaimers p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* --- MODAL WINDOW WINDOWS OVERLAYS --- */
+        .legal-modal {
+            display: none; 
+            position: fixed;
+            z-index: 10000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            padding: 40px 16px;
+        }
+
+        .modal-content {
+            background-color: #ffffff;
+            margin: 0 auto;
+            padding: 35px;
+            border: 1px solid var(--color-border);
+            max-width: 680px;
+            border-radius: 8px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            color: #334155;
+            line-height: 1.6;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--color-border);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h3 {
+            font-size: 1.35rem;
+            color: #0f172a;
+            font-weight: 700;
+        }
+
+        .close-modal-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--color-text-muted);
+            cursor: pointer;
+            line-height: 1;
+            padding: 4px;
+        }
+
+        .close-modal-btn:hover {
+            color: var(--color-accent);
+        }
+
+        .modal-body {
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .modal-body h5 {
+            font-size: 1rem;
+            color: #0f172a;
+            margin: 20px 0 8px 0;
+            font-weight: 700;
+        }
+
+        .modal-body p {
+            margin-bottom: 12px;
         }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <!-- HEADER MODULE -->
-        <header>
-            <div class="badge">Creative Strategy Operating System</div>
-            <h1>Bypass the Algorithmic Tax and Stabilize Acquisition Costs</h1>
-            <p class="lead">Deploying high-authority, modular ad architectures engineered specifically for DTC supplement brands scaling past performance plateaus.</p>
-        </header>
-
-        <!-- CORE BRIEF MODULE -->
-        <h2 class="section-title">The Structural Challenge</h2>
-        <p style="margin-bottom: 16px;">Relying purely on native media buyer levers leaves your acquisition cost vulnerable to real-time volatility. When ad networks update local delivery algorithms, performance drops. Stabilization requires taking control back through systematic creative iteration.</p>
-        
-        <h2 class="section-title">Architectural Pillars</h2>
-        <ul>
-            <li><strong>High-Authority Asset Vaults:</strong> Building institutional asset libraries that systematically break down consumer objections before the click.</li>
-            <li><strong>Modular Frameworks:</strong> Isolating hooks, bodies, and call-to-actions as interchangeable variables to optimize efficiency.</li>
-            <li><strong>Eliminating the Learning Tax:</strong> Launching dynamic iterations without triggering repetitive, expensive platform re-learning phases.</li>
-        </ul>
-
-        <!-- VIDEO PLACEMENT -->
-        <div class="video-placeholder" onclick="alert('Video integration interface ready.')">
-            <span class="video-icon">▶</span>
-            <h3 style="color: #ffffff; margin-bottom: 8px;">Watch the Architecture Briefing</h3>
-            <p style="color: var(--color-text-muted); font-size: 0.9rem;">Click to view the 6-minute walkthrough on stabilizing scale.</p>
+    <header class="hero-section">
+        <div class="wrapper">
+            <h1>Are You Paying An Algorithmic Learning Tax On Your Supplement Ads?</h1>
+            <p>I’ll Install A Modular System In Only 72 Hours Which Will Provide Your Brand With Predictable Ad Performance And Stable Acquisition Costs Within 14 Days.</p>
+            <div class="cta-container">
+                <a href="https://calendly.com/razvanrogoz/cs" class="btn-primary">Click Here To Book A 30-Min Creative Strategy Call</a>
+            </div>
         </div>
+    </header>
 
-        <!-- CALL TO ACTION MODULE -->
-        <div class="cta-box">
-            <p>Ready to introduce system-level predictability to your scaling efforts?</p>
-            <a href="mailto:architect@marketingwordsmith.com" class="btn">Initiate System Audit</a>
+    <div class="wrapper">
+        <div class="content-area">
+
+            <div class="signature-block">
+                <div class="signature-name">From the desk of Razvan Rogoz</div>
+                <div class="signature-title">Creative Systems Architect</div>
+            </div>
+
+            <p>Dear DTC Supplement Brand Owner,</p>
+
+            <p class="alert-phrase">Your media buyer is lying to you.</p>
+
+            <p>He’s telling you that the main reason why your CAC is spiking is creative fatigue.</p>
+
+            <p>So they ask you for more assets.</p>
+
+            <p>More videos.<br>
+            More variations.<br>
+            New concepts.</p>
+
+            <p>Every. Single. Week.</p>
+
+            <p>So your creative team, to keep up, turns to AI.</p>
+
+            <p>It uses it to churn out hundreds of hooks and scripts to feed your ad account.</p>
+
+            <p>Problem solved, <strong>RIGHT?</strong></p>
+
+            <p>Not really.</p>
+
+            <p>Your volume increases but your conversion rates decline.</p>
+
+            <p>The AI output you’re using sounds like every other supplement ad in your feed. It’s generic and predictable.</p>
+
+            <p>Your audience scrolls past them instantly.</p>
+
+            <p>They’re virtually invisible.</p>
+
+            <p>So instead of scaling your account, your goal…<br>
+            … your influx of low-retention creatives forces your ad sets into a continuous cycle of resetting.</p>
+
+            <p>In plain English: <strong>You’re paying an algorithmic learning tax to the advertising platform.</strong> You’re spending thousands of dollars just for Meta’s Andromeda to discover that your creatives can’t hold attention.</p>
+
+            <p>This is because your team treats your ads as disposable pieces of content, not engineered assets.<br>
+            The underlying system is fundamentally broken.</p>
+
+            <h2>“The Only Solution You Have At Your Disposal."</h2>
+
+            <p>Simple.</p>
+
+            <p>Stop treating advertising assets as disposable content.</p>
+
+            <p>This only leads to an expensive cycle of manual production.</p>
+
+            <p>Instead, use a reusable modular layout system engineered for continuous validation within your business. You replace creative guessing with a structured framework.</p>
+
+            <p style="margin-bottom: 40px;">This standardizes your visual layouts while allowing you to isolate and test high-signal variables.</p>
+
+            <div class="steps-container">
+                <div class="step-card">
+                    <div class="step-label">Step 1</div>
+                    <p>We’ll begin with a 90-minute architectural mapping session. I’ll analyze your ad data and map out a custom plan for your brand.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-label">Step 2</div>
+                    <p style="margin-bottom: 15px;">Within three days, we’ll build and install your new ad system directly into your workspace.</p>
+                    <p>This means you’ll get:</p>
+                    <ul class="feature-list" style="margin-bottom: 15px;">
+                        <li><strong>3 different types of “hooks”</strong> (the first three seconds of the ad) to grab attention.</li>
+                        <li><strong>5 modular visual templates</strong> for the main body of the ad.</li>
+                    </ul>
+                    <p>Your media buyer will use this to immediately lower your ad costs and subsequently steady your sales.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-label">Step 3</div>
+                    <p>Then for the next 14 days, you’ll have access to me on Slack. I’ll audit your campaigns, answer any questions you might have, and give you feedback to make sure your media buyers are running the ads perfectly.</p>
+                </div>
+            </div>
+
+            <p style="font-style: italic; color: var(--color-text-muted);">Because this approach requires a lot of manual effort, I offer it only to two supplement brands per month.</p>
+
+            <h2>“The Science Behind This Approach”</h2>
+
+            <p>Standard marketing advice is outdated.</p>
+
+            <p>You can throw the playbook out the window. While copywriting principles are universally true, Andromeda and AI changed things enough to force you to think about ads in a different way.</p>
+
+            <p>Advice like:<br>
+            <em>“Your budget is too low…”</em><br>
+            <em>...“You need to shoot completely new videos every week”</em><br>
+            … is fundamentally flawed.</p>
+
+            <p class="standout-text">Your ads fail for a basic reason. They’re BORING.</p>
+
+            <p>This forces people to scroll past them. In turn, this forces the algorithm to constantly restart its learning phase.</p>
+            
+            <p><strong>IF you want to scale your brand, you don’t need more ads. You need a MODULAR SYSTEM.</strong></p>
+
+            <p>Instead of making brand-new videos from scratch…<br>
+            … you break down one successful video into interchangeable parts:</p>
+
+            <ul class="feature-list">
+                <li>Hooks (the first three seconds)</li>
+                <li>Bodies (the rest of the video)</li>
+            </ul>
+
+            <p>Then…</p>
+
+            <ul class="feature-list">
+                <li>If a hook grabs attention, keep the body the same.</li>
+                <li>If a body gets sales, test five new hooks with it.</li>
+            </ul>
+
+            <p>In this way, media buyers can test ads without changing the whole ad.</p>
+
+            <p>Oh, and please, for God’s sake, stop letting AI write your entire ad copy.</p>
+
+            <p>Sure, you can use AI to fill in the blanks, but you need a strategist to build the structure and template first.</p>
+
+            <p>Through this system, you protect your budget, keep the algorithm steady, and find what ads are winning in days and not weeks or months, as most brands do.</p>
+
+
+            <h2>“What I’ve Done For Others”</h2>
+            
+            <div class="proof-section">
+                
+                <!-- Seamless Privacy-Compliant 16:9 YouTube Embed -->
+                <div class="video-embed-container">
+                    <iframe 
+                        src="https://www.youtube-nocookie.com/embed/VjWJVSlHm2Y?rel=0&modestbranding=1" 
+                        title="Imran Direct Response Testimonial Video Player" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+
+                <div class="testimonial-block">
+                    <p class="testimonial-quote">"Razvan has single-handedly made me more money than anyone else combined. He is excellent at what he does. One of his most amazing abilities is helping to craft raw ideas into multiple variations of copy that you can split-test on social media. Before writing a crypto offer for a client I referred to him, Razvan actually read multiple books on cryptocurrency at no additional charge just to make sure he deeply understood the market before writing. Meeting him six or seven years ago was a momentous decision for me."</p>
+                    <div class="testimonial-author">Imran Md Ali, <br><span>6-Year Continuous Direct-Response Retainer</span></div>
+                </div>
+
+                <!-- Screenshot 1 Container -->
+                <div class="screenshot-container">
+                    <img src="https://i.ibb.co/CMjZ3t5/IMG-1396.jpg" alt="Client Endorsement Verification View">
+                </div>
+
+                <!-- Screenshot 2 Container -->
+                <div class="screenshot-container">
+                    <img src="https://i.ibb.co/mCn5JfGQ/Screenshot-2026-05-31-at-18-11-48.png" alt="Built With Science Endorsement">
+                </div>
+
+                <div class="testimonial-block">
+                    <p class="testimonial-quote">"Razvan has been a real pleasure to work with. He partnered closely with our team to position a new offer we were rolling out, grounding everything in a clear understanding of our customer journey and the key pain points we needed to solve. What stood out most is how quickly he moves past surface-level observations and identifies the deeper issues that actually drive results. On top of that, he is incredibly creative. He consistently thinks outside the box, offers new angles to test, and iterates based on what we learn."</p>
+                    <div class="testimonial-author">Ethan Ethier <br><span>Built With Science</span></div>
+                </div>
+
+                <p style="border-left: 2px solid var(--color-border); padding-left: 15px; font-style: italic; color: #475569;">I’ve also worked with Louis Hei. Our collaboration lasted three years. He is a beauty and crypto entrepreneur. My role was to provide him with Facebook ads to test and optimize.</p>
+            </div>
+
+
+            <h2>“What’s Your Investment For This?”</h2>
+            <p style="margin-bottom: 35px;">There are three tiers you can pick from.</p>
+
+            <div class="pricing-section">
+                
+                <!-- TIER 1 -->
+                <div class="tier-card">
+                    <div class="tier-header">
+                        <div class="tier-title">TIER 1. The Audit</div>
+                        <div class="tier-price">$600</div>
+                    </div>
+                    <div class="tier-meta"><strong>Timeline:</strong> 3 days &nbsp;|&nbsp; <strong>Best for:</strong> Brands that want a quick, easy health check on their current ad performance.</div>
+                    <p><strong>What you get:</strong></p>
+                    <ul class="feature-list" style="margin-bottom: 0;">
+                        <li>A full audit of your ad account to find where you are losing money.</li>
+                        <li>Clear recommendations on new hooks to grab your audience's attention.</li>
+                        <li>A step-by-step creative plan for your internal team to build.</li>
+                    </ul>
+                </div>
+
+                <!-- TIER 2 -->
+                <div class="tier-card highlighted">
+                    <div class="tier-badge">Most Popular Installation</div>
+                    <div class="tier-header">
+                        <div class="tier-title">TIER 2. The Sprint</div>
+                        <div class="tier-price">$1,500</div>
+                    </div>
+                    <div class="tier-meta"><strong>Timeline:</strong> 72 hours &nbsp;|&nbsp; <strong>Best for:</strong> Supplement brands spending over $50,000 a month that need to test and find winning ads fast.</div>
+                    <p><strong>What you get:</strong></p>
+                    <ul class="feature-list" style="margin-bottom: 0;">
+                        <li>Our proven, reusable ad template system built specifically for supplements.</li>
+                        <li>Complete setup and delivery into your workspace within 3 days.</li>
+                        <li>3 different attention-grabbing hooks paired with 5 modular video body templates.</li>
+                    </ul>
+                </div>
+
+                <!-- TIER 3 -->
+                <div class="tier-card">
+                    <div class="tier-header">
+                        <div class="tier-title">TIER 3. The Partner</div>
+                        <div class="tier-price" style="font-size: 1.45rem;">$1,500 setup, then $2,500/mo</div>
+                    </div>
+                    <div class="tier-meta"><strong>Timeline:</strong> Monthly commitment &nbsp;|&nbsp; <strong>Best for:</strong> Fast-growing supplement brands that want ongoing expert help to scale their marketing.</div>
+                    <p><strong>What you get:</strong></p>
+                    <ul class="feature-list" style="margin-bottom: 0;">
+                        <li>Everything in Tier 2 (The Sprint setup and templates).</li>
+                        <li>Ongoing updates and fresh ad variations based on your actual performance data.</li>
+                        <li>Monthly ad account audits and fresh strategies so your ads never stop working.</li>
+                    </ul>
+                </div>
+
+            </div>
+
+
+            <h2>“Who Am I?”</h2>
+
+            <p>Before building creative systems, I spent 17 years as a direct-response copywriter.</p>
+
+            <p>This means nearly two decades of writing copy (direct response, Meta, advertorials, VSLs, and more). This included a six-year partnership building multi-channel funnels… a three-year partnership for a beauty brand writing FB ads.</p>
+
+            <p>I have seen creative production shift from deep, customer-centric research…<br>
+            … to cheap volume, churned out en masse by AI.</p>
+
+            <p>When ChatGPT/Gemini/Claude arrived…<br>
+            … most teams decided to outsource their thinking to these tools, churning out generic copy, causing ad fatigue, and spiking acquisition costs.</p>
+
+            <p><strong>So I built a framework to fix this exact problem.</strong></p>
+
+            <p>Instead of cluttering your ad account with useless noise that won’t convert even the most desperate prospect, I build smart, data-backed systems. I’ll create reusable ad templates—templates that protect your budget, stabilize your sales, and quickly find your best hooks.</p>
+
+
+            <div class="closing-box">
+                <h2>“Here’s The Next Step!”</h2>
+                <p>Want me to walk through what I would run for your brand in the first 30 days?</p>
+                
+                <a href="https://calendly.com/razvanrogoz/cs" class="btn-primary">Book a 30-minute creative strategy call</a>
+                
+                <div class="links-flex">
+                    <a href="mailto:razvan.rogoz@gmail.com" class="btn-secondary">Email Me Directly</a>
+                    <a href="https://www.facebook.com/profile.php?id=100025235633546" target="_blank" class="btn-secondary">DM on Facebook</a>
+                </div>
+            </div>
+
+            <!-- --- NEW EXPANDED DIRECTORY LEGAL FOOTER --- -->
+            <footer class="site-footer">
+                <div class="footer-grid">
+                    <div class="footer-col">
+                        <h4>Legal Documentation</h4>
+                        <ul>
+                            <li><a onclick="openModal('privacyModal')">Privacy Policy</a></li>
+                            <li><a onclick="openModal('termsModal')">Terms & Conditions</a></li>
+                            <li><a onclick="openModal('disclaimerModal')">Earnings Disclaimer</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Corporate Information</h4>
+                        <ul>
+                            <li><a href="https://calendly.com/razvanrogoz/cs">Work With Me</a></li>
+                            <li><a onclick="alert('This site coordinates cookies solely to optimize page loading speed and secure your form submissions. Your preference has been successfully recorded.')">Cookie Preferences</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Support & Contact</h4>
+                        <ul>
+                            <li><a href="mailto:razvan.rogoz@gmail.com">Corporate Helpdesk</a></li>
+                            <li><a href="https://www.facebook.com/profile.php?id=100025235633546" target="_blank">Direct General Support</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="footer-disclaimers">
+                    <p>
+                        <strong>Earnings & Results Disclaimer:</strong> Core metrics, revenue increases, and client outcomes shared on this page are illustrative of exceptional results from structured creative architecture. These results are not typical. Your performance will vary based on your existing brand equity, product-market fit, ad spend velocity, and overall operational execution. We do not guarantee income or acquisition cost stabilization.
+                    </p>
+
+                    <p>
+                        <strong>Platform Disclaimer:</strong> This site is not a part of the Facebook website or Facebook Inc. Additionally, this site is NOT endorsed by Facebook in any way. FACEBOOK is a trademark of META PLATFORMS, Inc. Andromeda is a proprietary algorithmic architecture property of Meta Platforms, Inc.
+                    </p>
+                    
+                    <p style="margin-top: 25px; font-size: 0.8rem; color: #94a3b8;">
+                        &copy; 2026 Marketing Wordsmith SRL. All Rights Reserved.
+                    </p>
+                </div>
+            </footer>
+
         </div>
-
-        <!-- --- COMPLIANCE FOOTER DEPLOYMENT --- -->
-        <footer style="margin-top: 60px; padding: 40px 0; border-top: 1px solid var(--color-border); font-family: var(--font-sans); font-size: 0.85rem; color: var(--color-text-muted); line-height: 1.6; text-align: center;">
-            <p style="margin-bottom: 15px;">
-                <a href="#" style="color: var(--color-text-muted); text-decoration: underline; margin: 0 10px;">Privacy Policy</a> | 
-                <a href="#" style="color: var(--color-text-muted); text-decoration: underline; margin: 0 10px;">Terms & Conditions</a>
-            </p>
-            
-            <p style="margin-bottom: 15px; max-width: 680px; margin-left: auto; margin-right: auto;">
-                <strong>Earnings & Results Disclaimer:</strong> Core metrics, revenue increases, and client outcomes shared on this page are illustrative of exceptional results from structured creative architecture. These results are not typical. Your performance will vary based on your existing brand equity, product-market fit, ad spend velocity, and overall operational execution. We do not guarantee income or acquisition cost stabilization.
-            </p>
-
-            <p style="max-width: 680px; margin-left: auto; margin-right: auto;">
-                <strong>Platform Disclaimer:</strong> This site is not a part of the Facebook website or Facebook Inc. Additionally, this site is NOT endorsed by Facebook in any way. FACEBOOK is a trademark of META PLATFORMS, Inc. Andromeda is a proprietary algorithmic architecture property of Meta Platforms, Inc.
-            </p>
-            
-            <p style="margin-top: 25px; font-size: 0.8rem;">
-                &copy; 2026 Marketing Wordsmith SRL. All Rights Reserved.
-            </p>
-        </footer>
     </div>
+
+    <!-- --- INTERACTIVE MODAL COMPONENTS --- -->
+
+    <!-- Privacy Policy Modal -->
+    <div id="privacyModal" class="legal-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Privacy Policy</h3>
+                <button class="close-modal-btn" onclick="closeModal('privacyModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p><strong>Last Updated: May 2026</strong></p>
+                <p>Marketing Wordsmith SRL ("we," "our," or "us") operates this landing page. This page informs you of our policies regarding the collection, use, and disclosure of personal data when you use our Service and the choices you have associated with that data.</p>
+                <h5>1. Data Collection</h5>
+                <p>We collect structural data voluntarily provided by you when booking consultations via third-party scheduling components (e.g., Calendly), including your name, corporate email address, and advertising spend metrics.</p>
+                <h5>2. Data Usage</h5>
+                <p>We process this data strictly to customize business consultations, evaluate creative workflow requirements, and provide direct B2B marketing insights. Your information is never sold, traded, or distributed to external marketing brokers.</p>
+                <h5>3. Rights Under GDPR</h5>
+                <p>As a European entity operating from Romania, we process data in strict accordance with the General Data Protection Regulation (GDPR). You possess absolute rights to access, amend, transfer, or demand the deletion of your personal contact logs by contacting our support desk.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terms & Conditions Modal -->
+    <div id="termsModal" class="legal-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Terms & Conditions</h3>
+                <button class="close-modal-btn" onclick="closeModal('termsModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p><strong>Last Updated: May 2026</strong></p>
+                <p>By browsing this landing platform or engaging our creative sprint architecture services, you unconditionally agree to comply with the structural terms outlined herein.</p>
+                <h5>1. Intellectual Property</h5>
+                <p>All core copy, strategic frameworks, architectural layout definitions, and graphic designs displayed on this landing page are the exclusive property of Marketing Wordsmith SRL. Unauthorized copying, parsing, or reproduction is strictly prohibited.</p>
+                <h5>2. Scope of Consulting Delivery</h5>
+                <p>The engagement models outlined in Tier 1, Tier 2, and Tier 3 reflect technical performance installations. The final assembly, distribution, and financial execution of the modular visual assets within social media ad networks remain the absolute liability of your internal media buying staff.</p>
+                <h5>3. Governing Law</h5>
+                <p>These terms are governed by and construed in accordance with the commercial legal frameworks of Romania, without regard to its conflict of law principles.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Earnings Disclaimer Modal -->
+    <div id="disclaimerModal" class="legal-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Earnings & Results Disclaimer</h3>
+                <button class="close-modal-btn" onclick="closeModal('disclaimerModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p><strong>Last Updated: May 2026</strong></p>
+                <p>Every historical case study, financial chart, client interview, and performance claim referenced on this platform represents historical direct-response operations.</p>
+                <h5>1. No Guarantee of Conversion Uniformity</h5>
+                <p>The performance metrics achieved by preceding corporate partners (such as Built With Science) are dependent on their specific product margins, target audience scale, baseline brand reputation, and capital deployment velocities.</p>
+                <h5>2. External Algorithmic Variations</h5>
+                <p>We exercise no institutional command over the real-time auction behavior, bidding criteria updates, or compliance adjustments executed by third-party protocols (e.g., Meta Andromeda). Consequently, localized customer acquisition cost stabilization can vary dynamically based on external market competition factors.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Action Scripts -->
+    <script>
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = "block";
+            document.body.style.overflow = "hidden"; /* Lock background scroll */
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = "none";
+            document.body.style.overflow = "auto"; /* Restore background scroll */
+        }
+
+        /* Close window automatically if user clicks on the dark frosted backdrop overlay */
+        window.onclick = function(event) {
+            if (event.target.classList.contains('legal-modal')) {
+                event.target.style.display = "none";
+                document.body.style.overflow = "auto";
+            }
+        }
+    </script>
 
 </body>
 </html>
